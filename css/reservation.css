@@ -1,0 +1,640 @@
+/* ==========================================================================
+   Online Reservation Page (reservation.html) — 8-Seat Counter Booking System
+   ========================================================================== */
+
+.reserve-wrapper {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+}
+
+.reserve-hero {
+  position: relative;
+  padding: clamp(56px, 7vw, 88px) 0 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.reserve-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../PNG/20210828155307_39.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  filter: grayscale(15%);
+}
+
+.reserve-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(4, 0, 0, 0.94) 15%, rgba(4, 0, 0, 0.72) 60%, rgba(4, 0, 0, 0.96) 100%);
+}
+
+.reserve-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.reserve-eyebrow {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: var(--accent-orange);
+  margin-bottom: 10px;
+}
+
+.reserve-heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-bright);
+  margin-bottom: 12px;
+}
+
+.reserve-sub {
+  max-width: 560px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* Main 2-Column Booking Layout */
+.reserve-main {
+  padding: clamp(48px, 6vw, 76px) 0 clamp(68px, 8vw, 108px);
+}
+
+.reserve-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(32px, 5vw, 60px);
+  align-items: start;
+}
+
+.booking-panel {
+  min-width: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: clamp(24px, 3.6vw, 40px);
+}
+
+.step-block {
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.step-block:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-bright);
+  margin-bottom: 16px;
+}
+
+.step-heading-split {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.step-heading-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Counter <-> Wooden 4-Seat Table Switcher */
+.seating-mode-switch {
+  display: inline-flex;
+  background: #080505;
+  border: 1px solid var(--border-subtle);
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out-expo),
+              color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text-bright);
+}
+
+.mode-btn.active {
+  background: var(--brand-red);
+  color: var(--text-bright);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(184, 32, 37, 0.35);
+}
+
+.step-badge {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: var(--accent-orange);
+  border: 1px solid var(--border-red);
+  padding: 2px 7px;
+}
+
+/* Form Row & Inputs */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.field-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 44px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--text-bright);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.field-select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px rgba(184, 32, 37, 0.18);
+}
+
+.field-select option {
+  background: #141010;
+  color: var(--text-bright);
+}
+
+/* Time Slot Pills */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.slot-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.25s var(--ease-out-expo);
+}
+
+.slot-btn .slot-time {
+  font-family: var(--font-nav);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-bright);
+}
+
+.slot-btn .slot-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: var(--border-medium);
+  background: #1c1717;
+}
+
+.slot-btn.active {
+  background: rgba(184, 32, 37, 0.22);
+  border-color: var(--accent-orange);
+}
+
+.slot-btn.active .slot-meta {
+  color: var(--accent-coral);
+}
+
+.slot-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Interactive 8-Seat Bar Counter Diagram */
+.counter-stage {
+  background: #080505;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 18px;
+}
+
+.kitchen-bar {
+  text-align: center;
+  padding: 10px;
+  background: linear-gradient(90deg, rgba(184, 32, 37, 0.12), rgba(220, 63, 47, 0.2), rgba(184, 32, 37, 0.12));
+  border-bottom: 2px solid var(--brand-red);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+.seat-btn {
+  aspect-ratio: 1 / 1.1;
+  background: #171313;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px 4px 12px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.25s var(--ease-out-expo);
+}
+
+.seat-btn:hover:not(:disabled) {
+  border-color: var(--accent-orange);
+  color: var(--text-bright);
+  transform: translateY(-2px);
+}
+
+.seat-btn.selected {
+  background: var(--brand-red);
+  border-color: var(--accent-orange);
+  color: var(--text-bright);
+  box-shadow: 0 6px 18px rgba(184, 32, 37, 0.45);
+}
+
+.seat-btn:disabled {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.2);
+  cursor: not-allowed;
+}
+
+/* Interactive 4-Seat Wooden Tables View */
+.wood-table-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  animation: seatingFade 0.32s var(--ease-out-expo);
+}
+
+.wood-table-grid[hidden],
+.seat-row[hidden] {
+  display: none;
+}
+
+@keyframes seatingFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wood-table-card {
+  background: #140f0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 16px 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.28s var(--ease-out-expo),
+              border-color 0.28s ease,
+              background-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.wood-table-card:hover:not(:disabled) {
+  border-color: var(--accent-orange);
+  background: #1b1411;
+  transform: translateY(-2px);
+}
+
+.wood-table-card.selected {
+  background: rgba(184, 32, 37, 0.18);
+  border-color: var(--accent-orange);
+  box-shadow: 0 8px 24px rgba(184, 32, 37, 0.32);
+}
+
+.wood-table-card:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* Top-down minimalist wooden table + 4 chairs diagram */
+.table-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 112px;
+}
+
+.table-chairs-row {
+  display: flex;
+  justify-content: space-around;
+  width: 78%;
+}
+
+.table-chair {
+  width: 24px;
+  height: 7px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.25s ease;
+}
+
+.wood-table-card.selected .table-chair {
+  background: var(--accent-coral);
+}
+
+.table-surface {
+  width: 100%;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #3c291d 0%, #2a1c13 100%);
+  border: 1px solid rgba(196, 152, 108, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-bright);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.wood-table-card.selected .table-surface {
+  background: linear-gradient(135deg, var(--brand-red) 0%, #8f181c 100%);
+  border-color: var(--accent-orange);
+}
+
+.wood-table-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-bright);
+}
+
+.wood-table-sub {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.wood-table-card.selected .wood-table-sub {
+  color: var(--accent-coral);
+}
+
+.kitchen-bar.is-wood-mode {
+  background: linear-gradient(90deg, rgba(92, 61, 40, 0.16), rgba(160, 112, 74, 0.24), rgba(92, 61, 40, 0.16));
+  border-bottom-color: #9b6b43;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legend-items {
+  display: flex;
+  gap: 14px;
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.btn-submit-booking {
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  background: var(--brand-red);
+  border: none;
+  color: var(--text-bright);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.28s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+.btn-submit-booking:hover {
+  background: var(--accent-orange);
+  box-shadow: 0 10px 30px rgba(220, 63, 47, 0.36);
+}
+
+/* Right Info & Confirmation Column */
+.reserve-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.sidebar-photo {
+  height: 200px;
+  overflow: hidden;
+}
+
+.sidebar-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.sidebar-card:hover .sidebar-photo img {
+  transform: scale(1.06);
+}
+
+.sidebar-body {
+  padding: 24px;
+}
+
+.sidebar-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+
+.notice-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.notice-list li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.notice-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent-orange);
+  transform: rotate(45deg);
+}
+
+/* Live Digital Ticket Confirmation Card */
+.booking-ticket {
+  display: none;
+  background: #0f0a0a;
+  border: 1px solid var(--accent-orange);
+  padding: 26px 24px;
+  animation: fadeSlideIn 0.45s var(--ease-out-expo);
+}
+
+.booking-ticket.visible {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.ticket-code {
+  font-family: var(--font-nav);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-orange);
+}
+
+.ticket-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.ticket-row strong {
+  color: var(--text-bright);
+  font-weight: 500;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 920px) {
+  .reserve-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .seat-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .wood-table-grid {
+    grid-template-columns: 1fr;
+  }
+}

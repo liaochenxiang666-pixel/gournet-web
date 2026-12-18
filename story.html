@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>品牌故事｜職人餐飲精選</title>
+  <script>
+    (function () {
+      try {
+        if (window.location.search.indexOf("tr=1") !== -1 || sessionStorage.getItem("tongan_page_transition")) {
+          document.documentElement.classList.add("is-transition-entering");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/story.css" />
+  <style>
+    .logo-light-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 14px;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .logo-bw-invert {
+      filter: invert(1) !important;
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Top Navbar -->
+  <div id="siteHeaderMount" data-active="story"></div>
+
+  <!-- Story Hero Banner -->
+  <section class="story-hero" aria-label="品牌故事主視覺">
+    <div class="story-hero-bg" id="storyHeroBg"></div>
+    <div class="story-hero-scrim"></div>
+
+    <div class="story-hero-center">
+      <img src="PNG/202612032347.png" alt="品牌 Logo" class="story-hero-logo" id="storyHeroLogo" />
+      <h1 class="story-hero-title" id="storyHeroTitle">通庵</h1>
+    </div>
+  </section>
+
+  <!-- Brand Manifesto -->
+  <section class="manifesto-section" aria-label="品牌理念">
+    <div class="container">
+      <div class="manifesto-grid">
+        <div class="manifesto-seal reveal reveal-scale">
+          <img src="PNG/202612032347.png" alt="品牌 Logo" id="manifestoSealImg" />
+        </div>
+        <div class="reveal reveal-right reveal-delay-1">
+          <h2 class="manifesto-title" id="manifestoTitle">通庵</h2>
+          <div class="manifesto-slogan" id="manifestoSlogan"></div>
+          <p class="manifesto-desc" id="manifestoDesc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Alternating Story Chapters (Dynamically rendered from js/data.js) -->
+  <main>
+    <div id="storyChaptersMount"></div>
+
+    <!-- Bottom CTA Band -->
+    <section class="story-cta-band">
+      <div class="container reveal">
+        <h2 id="storyCtaTitle"></h2>
+        <p id="storyCtaDesc"></p>
+        <div class="story-cta-buttons">
+          <a href="menu.html" id="storyCtaMenuLink" class="btn-red-solid" data-loader-en="MENU" data-loader-zh="探索精選菜單">
+            <span>探索精選菜單</span>
+            <span>→</span>
+          </a>
+          <a href="reservation.html" id="storyCtaReserveLink" class="btn-white-outline" data-loader-en="RESERVATION" data-loader-zh="線上預約座席">
+            <span>線上預約座席</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Store Footer -->
+  <div id="siteFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>

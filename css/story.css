@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Brand Story Page (story.html) — Faithful to Figma 「故事頁」 Frame 22:2
+   ========================================================================== */
+
+/* ================= Story Hero Banner (Storefront + 「庵」 + 「通庵」) ================= */
+.story-hero {
+  position: relative;
+  margin-top: var(--nav-height);
+  height: clamp(420px, 66vh, 620px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-pure);
+}
+
+.story-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../PNG/storefront.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  filter: brightness(0.68) contrast(1.06);
+  transform: scale(1.06);
+  animation: storyHeroZoom 14s var(--ease-out-expo) forwards;
+}
+
+@keyframes storyHeroZoom {
+  to { transform: scale(1); }
+}
+
+.story-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(4, 0, 0, 0.25) 0%, rgba(4, 0, 0, 0.72) 100%),
+    linear-gradient(to top, var(--bg-black) 0%, transparent 32%);
+}
+
+.story-hero-center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-hero-logo {
+  width: clamp(150px, 20vw, 240px);
+  height: auto;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65));
+  margin-bottom: -24px;
+  position: relative;
+  z-index: 2;
+}
+
+.story-hero-title {
+  font-size: clamp(64px, 11vw, 132px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-left: 0.16em;
+  line-height: 1.05;
+  color: var(--text-bright);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.78);
+  position: relative;
+  z-index: 3;
+}
+
+/* 4 Chapter Indicator Dots matching Figma 22:47..50 */
+.story-hero-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 14px;
+}
+
+.story-hero-dots a {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.36);
+  transition: transform 0.3s var(--ease-out-expo), background 0.3s ease;
+}
+
+.story-hero-dots a:hover,
+.story-hero-dots a.active {
+  background: var(--text-bright);
+  transform: scale(1.24);
+}
+
+/* ================= Manifesto Block (Logo Left + Slogan Right, Figma 22:58..92) ================= */
+.manifesto-section {
+  padding: clamp(72px, 9vw, 120px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(32px, 6vw, 84px);
+  align-items: center;
+}
+
+.manifesto-seal {
+  display: flex;
+  justify-content: center;
+}
+
+.manifesto-seal img {
+  width: clamp(180px, 24vw, 290px);
+  height: auto;
+  filter: drop-shadow(0 14px 36px rgba(184, 32, 37, 0.3));
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.manifesto-seal img:hover {
+  transform: scale(1.04);
+}
+
+.manifesto-title {
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-bright);
+  margin-bottom: 16px;
+}
+
+.manifesto-slogan {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-bright);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(220, 63, 47, 0.55);
+  display: inline-block;
+}
+
+.manifesto-desc {
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 0.09em;
+  color: rgba(253, 254, 255, 0.84);
+  max-width: 560px;
+}
+
+/* ================= Interactive 28-Day Aging Craft Strip ================= */
+.craft-strip {
+  background: #0a0606;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px 0;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.craft-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px 20px;
+  transition: border-color 0.35s var(--ease-out-expo),
+              transform 0.35s var(--ease-out-expo),
+              background 0.35s ease;
+}
+
+.craft-card:hover {
+  border-color: var(--border-red);
+  background: rgba(184, 32, 37, 0.07);
+  transform: translateY(-4px);
+}
+
+.craft-num {
+  font-family: var(--font-nav);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-orange);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.craft-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-bright);
+  margin-bottom: 6px;
+}
+
+.craft-detail {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ================= 4 Story Chapters (Exact Figma 22:2 Alternating Blocks) ================= */
+.story-chapter {
+  padding: clamp(68px, 8.5vw, 118px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.chapter-grid.media-left {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.chapter-grid.media-left .chapter-media {
+  order: 1;
+}
+
+.chapter-grid.media-left .chapter-copy {
+  order: 2;
+}
+
+.chapter-index {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--accent-orange);
+  margin-bottom: 12px;
+}
+
+.chapter-title {
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-heading);
+  line-height: 1.22;
+  margin-bottom: 24px;
+}
+
+.chapter-copy p {
+  font-size: clamp(14.5px, 1.15vw, 15.5px);
+  line-height: 2.05;
+  letter-spacing: 0.09em;
+  color: rgba(253, 254, 255, 0.85);
+}
+
+.chapter-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0a0a;
+}
+
+.chapter-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-out-expo), filter 0.45s ease;
+}
+
+.chapter-media:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+.chapter-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(220, 63, 47, 0);
+  pointer-events: none;
+  transition: border-color 0.45s ease;
+}
+
+.chapter-media:hover::after {
+  border-color: rgba(220, 63, 47, 0.42);
+}
+
+/* ================= Bottom Story CTA Banner ================= */
+.story-cta-band {
+  padding: clamp(64px, 8vw, 96px) 0;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(184, 32, 37, 0.12) 0%, var(--bg-black) 70%);
+}
+
+.story-cta-band h2 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+}
+
+.story-cta-band p {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.story-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn-red-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background: var(--brand-red);
+  border: 1px solid var(--brand-red);
+  color: var(--text-bright);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  transition: background 0.3s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+.btn-red-solid:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(220, 63, 47, 0.34);
+}
+
+.btn-white-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--text-bright);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.btn-white-outline:hover {
+  border-color: var(--text-bright);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+  .manifesto-grid,
+  .chapter-grid,
+  .chapter-grid.media-left {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .chapter-grid.media-left .chapter-media,
+  .chapter-grid.media-left .chapter-copy {
+    order: unset;
+  }
+
+  .chapter-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .craft-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .craft-grid {
+    grid-template-columns: 1fr;
+  }
+}

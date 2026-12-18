@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會員登入與後台｜GOURNET</title>
+  <script>
+    (function () {
+      try {
+        if (window.location.search.indexOf("tr=1") !== -1 || sessionStorage.getItem("tongan_page_transition")) {
+          document.documentElement.classList.add("is-transition-entering");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <style>
+    .member-dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .member-dashboard[hidden],
+    #authGuestView[hidden] {
+      display: none !important;
+    }
+    .member-profile-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .member-profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+    .member-profile-email {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-logout:hover {
+      border-color: var(--accent-orange);
+      color: var(--text-bright);
+    }
+    .booking-history-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .booking-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .booking-history-item {
+      background: #120d0d;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-orange);
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+    .booking-history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-bright);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .booking-cancel-btn {
+      margin-top: 6px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .booking-cancel-btn:hover {
+      border-color: var(--accent-closed);
+      color: var(--accent-closed);
+    }
+    .firebase-warn-banner {
+      background: rgba(220, 63, 47, 0.12);
+      border: 1px solid var(--border-red);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      border-radius: var(--radius-xs);
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Top Navbar -->
+  <div id="siteHeaderMount" data-active="login"></div>
+
+  <div class="login-page-shell">
+    <main class="login-split">
+      <!-- Left Editorial Visual Panel (Auto-Cycles 4 Stores in Dark Mode) -->
+      <section class="login-visual-panel" aria-label="品牌視覺">
+        <div class="login-visual-bg" id="loginVisualBg"></div>
+        <div class="login-visual-overlay"></div>
+        <div class="login-diagonal-edge" aria-hidden="true"></div>
+
+        <div class="login-visual-top">
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            會員專區 · 雲端訂位同步
+          </span>
+        </div>
+
+        <div class="vertical-poetry" id="loginVerticalPoetry">
+          <h2 class="poetry-title" id="loginPoetryTitle">通庵</h2>
+          <div class="poetry-lines" id="loginPoetryLines">
+            <div>熟成，才是美味的關鍵</div>
+            <div>十年，成就一碗咖哩飯</div>
+            <div>最用心的料理，給最值得的你</div>
+          </div>
+        </div>
+
+        <div class="login-visual-bottom">
+          <div class="login-visual-label">MEMBER &amp; RESERVATION CLOUD</div>
+          <p>
+            登入會員後，於四大品牌預約的訂位紀錄將自動同步至雲端資料庫，可隨時查詢或管理您的用餐席次。
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Authentication Panel -->
+      <section class="auth-panel" aria-label="會員登入表單">
+        <div class="auth-card reveal">
+          <div class="brand-header">
+            <img src="PNG/只有下面.png" alt="會員專區餐盤 Logo" class="brand-logo" />
+            <h1 class="brand-title">會員專區</h1>
+            <p class="brand-subtitle">GOURNET · MEMBER ACCESS</p>
+          </div>
+
+          <div id="firebaseSetupBanner" class="firebase-warn-banner" hidden>
+            尚未填入 Firebase 金鑰：請先至 <code>js/firebase-config.js</code> 貼上你的 <code>firebaseConfig</code>，即可啟用真實註冊／登入與雲端訂位紀錄。
+          </div>
+
+          <!-- Logged-Out View: Login & Register Forms -->
+          <div id="authGuestView">
+            <div class="auth-tabs" role="tablist">
+              <button class="auth-tab active" role="tab" aria-selected="true" data-tab="login">
+                會員登入
+              </button>
+              <button class="auth-tab" role="tab" aria-selected="false" data-tab="register">
+                加入會員
+              </button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="loginAccount">電子信箱（Email）</label>
+                <div class="input-wrap">
+                  <input
+                    class="form-input"
+                    id="loginAccount"
+                    type="email"
+                    placeholder="example@email.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="loginPassword">密碼</label>
+                <div class="input-wrap has-toggle">
+                  <input
+                    class="form-input"
+                    id="loginPassword"
+                    type="password"
+                    placeholder="請輸入密碼"
+                    required
+                  />
+                  <button type="button" class="toggle-pwd" data-target="loginPassword" aria-label="顯示或隱藏密碼">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="rememberMe" checked />
+                  <span>記住登入狀態</span>
+                </label>
+                <button type="button" class="text-link" id="forgotBtn">忘記密碼？</button>
+              </div>
+
+              <button type="submit" class="btn-primary" data-magnetic="0.12">
+                <span>登入會員</span>
+                <span class="arrow">→</span>
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="regName">會員姓名</label>
+                <div class="input-wrap">
+                  <input class="form-input" id="regName" type="text" placeholder="請輸入您的稱呼" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regPhone">手機號碼</label>
+                <div class="input-wrap">
+                  <input class="form-input" id="regPhone" type="tel" placeholder="09xx-xxx-xxx（用於訂位通知）" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regEmail">電子信箱（Email）</label>
+                <div class="input-wrap">
+                  <input class="form-input" id="regEmail" type="email" placeholder="example@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regPassword">設定密碼</label>
+                <div class="input-wrap has-toggle">
+                  <input
+                    class="form-input"
+                    id="regPassword"
+                    type="password"
+                    placeholder="至少 6 碼以上"
+                    required
+                  />
+                  <button type="button" class="toggle-pwd" data-target="regPassword" aria-label="顯示或隱藏密碼">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" data-magnetic="0.12">
+                <span>註冊成為會員</span>
+                <span class="arrow">→</span>
+              </button>
+            </form>
+
+            <!-- Quick Social Login -->
+            <div class="divider">或使用快速登入</div>
+            <div class="social-grid">
+              <button type="button" class="btn-social" data-social="LINE">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#06C755">
+                  <path d="M12 2C6.48 2 2 5.79 2 10.47c0 4.19 3.69 7.7 8.67 8.36.34.07.8.22.91.51.11.26.07.67.03.93l-.15.88c-.04.26-.21 1.03.9.56 1.11-.47 5.99-3.53 8.17-6.04C22.02 14.02 22 12.28 22 10.47 22 5.79 17.52 2 12 2z"/>
+                </svg>
+                <span>LINE 登入</span>
+              </button>
+              <button type="button" class="btn-social" data-social="Google">
+                <svg width="17" height="17" viewBox="0 0 24 24">
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.86-3c-1.01.68-2.3 1.09-3.42 1.09-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                </svg>
+                <span>Google 登入</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Logged-In View: Member Dashboard & Cloud Reservations -->
+          <div id="memberDashboard" class="member-dashboard" hidden>
+            <div class="member-profile-box">
+              <div>
+                <div class="member-profile-name" id="memberDisplayName">會員</div>
+                <div class="member-profile-email" id="memberDisplayEmail"></div>
+              </div>
+              <button type="button" class="btn-logout" id="logoutBtn">登出帳號</button>
+            </div>
+
+            <div class="booking-history-title">
+              <span>我的訂位紀錄（雲端同步）</span>
+              <a href="reservation.html" class="text-link">＋ 新增訂位</a>
+            </div>
+            <div class="booking-history-list" id="memberBookingList">
+              <div style="color:var(--text-muted);font-size:12px;">載入訂位紀錄中…</div>
+            </div>
+          </div>
+
+          <div class="member-perks">
+            <span>線上快速訂位</span>
+            <span>雲端紀錄同步</span>
+            <span>四大品牌通用</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

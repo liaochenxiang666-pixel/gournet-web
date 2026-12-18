@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通庵 × POWER BEEF × 伊禾白湯 × 竣師父｜職人餐飲精選</title>
+  <script>
+    (function () {
+      try {
+        if (window.location.search.indexOf("tr=1") !== -1 || sessionStorage.getItem("tongan_page_transition")) {
+          document.documentElement.classList.add("is-transition-entering");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body class="page-home">
+  <!-- Shared Top Navbar (story / menu / reservation + log in) -->
+  <div id="siteHeaderMount" data-active="home" data-transparent="true"></div>
+
+  <!-- Subtle Dynamic Ambient Glow -->
+  <div class="mimom-ambient-glow" id="mimomAmbientGlow" aria-hidden="true"></div>
+
+  <!-- Fixed 100vh Virtual-Scroll Diagonal Stage -->
+  <main class="mimom-stage" id="mimomStage" aria-label="四品牌精選輪播展示">
+    <div class="mimom-main">
+      <!-- Left Counter-Moving Secondary Column (-190deg) -->
+      <div class="mimom-column mimom-column--sub" aria-hidden="true">
+        <div class="mimom-slider-viewport" id="mimomSubViewport"></div>
+      </div>
+
+      <!-- Center-Left Primary Diagonal Column (-10deg) -->
+      <div class="mimom-column mimom-column--main">
+        <div class="mimom-slider-viewport" id="mimomMainViewport"></div>
+      </div>
+
+      <!-- 3 Floating Circular Glass-Glow Thumbnails -->
+      <div class="mimom-thumb-anchor mimom-thumb-anchor--top" id="thumbTop" aria-hidden="true">
+        <div class="mimom-thumb-circle">
+          <div class="mimom-thumb-glow"><img src="PNG/20210828155321_96.jpg" alt="" /></div>
+          <div class="mimom-thumb-mask"></div>
+        </div>
+      </div>
+
+      <div class="mimom-thumb-anchor mimom-thumb-anchor--left" id="thumbLeft" aria-hidden="true">
+        <div class="mimom-thumb-circle">
+          <div class="mimom-thumb-glow"><img src="PNG/20210828155328_67.jpg" alt="" /></div>
+          <div class="mimom-thumb-mask"></div>
+        </div>
+      </div>
+
+      <div class="mimom-thumb-anchor mimom-thumb-anchor--right" id="thumbRight" aria-hidden="true">
+        <div class="mimom-thumb-circle">
+          <div class="mimom-thumb-glow"><img src="PNG/螢幕擷取畫面 2026-12-03 234507.png" alt="" /></div>
+          <div class="mimom-thumb-mask"></div>
+        </div>
+      </div>
+
+      <!-- Bouncy Circular Arrow CTA Straddling Right Edge of Active Card -->
+      <div class="mimom-contents-overlay">
+        <a
+          href="menu.html"
+          class="mimom-cta-btn"
+          id="mimomCtaBtn"
+          data-loader-en="MENU"
+          data-loader-zh="進入品牌菜單"
+          aria-label="前往該品牌菜單頁"
+        >
+          <svg class="mimom-cta-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <polyline points="13 5 20 12 13 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- TRUE Upright Vertical Chinese Text Beside Card -->
+      <section class="vertical-editorial-box" aria-live="polite">
+        <div class="vertical-editorial-track" id="verticalEditorialTrack">
+          <h1 class="vertical-work-title" id="mimomWorkTitle">通庵</h1>
+          <div class="vertical-poetic-lines" id="verticalPoeticLines">
+            <span>熟成，才是美味的關鍵</span>
+            <span>十年，成就一碗咖哩飯</span>
+            <span>最用心的咖哩，給最值得的你</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right-Side 2x2 Brand Logos (Pinned to Right Edge of Viewport) -->
+    <aside class="brand-right-rail" aria-label="四品牌快速切換">
+      <button
+        type="button"
+        class="brand-logo-btn is-active"
+        data-brand-btn="tongan"
+        aria-label="切換至通庵熟成咖哩"
+      >
+        <img src="PNG/202612032347.png" alt="通庵熟成咖哩 Logo" class="logo-brand" />
+        <span class="brand-logo-caption">通庵熟成咖哩</span>
+      </button>
+
+      <button
+        type="button"
+        class="brand-logo-btn"
+        data-brand-btn="yihe"
+        aria-label="切換至伊禾白湯"
+      >
+        <img src="PNG/伊禾白湯LOGO.jpg" alt="伊禾白湯 Logo" class="logo-brand logo-light-card" />
+        <span class="brand-logo-caption">伊禾白湯</span>
+      </button>
+
+      <button
+        type="button"
+        class="brand-logo-btn"
+        data-brand-btn="powerbeef"
+        aria-label="切換至 POWER BEEF"
+      >
+        <img src="PNG/power-beef-logo.png" alt="POWER BEEF Logo" class="logo-brand" />
+        <span class="brand-logo-caption">power beef</span>
+      </button>
+
+      <button
+        type="button"
+        class="brand-logo-btn"
+        data-brand-btn="junshifu"
+        aria-label="切換至竣師父牛肉麵"
+      >
+        <img src="PNG/竣師傅LOGO.png" alt="竣師父牛肉麵 Logo" class="logo-brand logo-bw-invert" />
+        <span class="brand-logo-caption">竣師父牛肉麵</span>
+      </button>
+    </aside>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

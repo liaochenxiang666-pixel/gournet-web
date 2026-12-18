@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線上訂位｜職人餐飲精選</title>
+  <script>
+    (function () {
+      try {
+        if (window.location.search.indexOf("tr=1") !== -1 || sessionStorage.getItem("tongan_page_transition")) {
+          document.documentElement.classList.add("is-transition-entering");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/reservation.css" />
+</head>
+<body>
+  <!-- Shared Top Navbar -->
+  <div id="siteHeaderMount" data-active="reservation"></div>
+
+  <div class="reserve-wrapper">
+    <!-- Atmospheric Header -->
+    <section class="reserve-hero">
+      <div class="reserve-hero-bg"></div>
+      <div class="reserve-hero-scrim"></div>
+      <div class="container reserve-hero-inner">
+        <div class="reserve-eyebrow">COUNTER RESERVATION · 線上座席預約</div>
+        <h1 class="reserve-heading">線上訂位</h1>
+        <p class="reserve-sub">
+          選擇您的用餐門市、時段與偏好的吧台或木桌座席，完成後將自動同步至雲端訂位紀錄。
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Section -->
+    <main class="reserve-main">
+      <div class="container">
+        <div class="reserve-grid">
+          <!-- Left: Booking Form -->
+          <form class="booking-panel reveal" id="reservationForm" novalidate>
+            <!-- Step 1 -->
+            <div class="step-block">
+              <div class="step-heading">
+                <span class="step-badge">01</span>
+                <span>選擇門市、日期與人數</span>
+              </div>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="resBranch">門市據點</label>
+                  <select class="field-select" id="resBranch"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="resGuests">用餐人數</label>
+                  <select class="field-select" id="resGuests">
+                    <option value="1">1 位</option>
+                    <option value="2" selected>2 位</option>
+                    <option value="3">3 位</option>
+                    <option value="4">4 位</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="resDate">用餐日期</label>
+                  <input class="field-input" id="resDate" type="date" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="resDish">優先品嚐餐點（選填）</label>
+                  <select class="field-select" id="resDish"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-block">
+              <div class="step-heading">
+                <span class="step-badge">02</span>
+                <span>選擇用餐時段</span>
+              </div>
+              <div class="slot-grid" id="slotGrid">
+                <button type="button" class="slot-btn" data-time="11:30">
+                  <span class="slot-time">11:30</span>
+                  <span class="slot-meta">午間 · 尚餘 6 席</span>
+                </button>
+                <button type="button" class="slot-btn" data-time="12:30">
+                  <span class="slot-time">12:30</span>
+                  <span class="slot-meta">午間 · 尚餘 4 席</span>
+                </button>
+                <button type="button" class="slot-btn" data-time="13:30">
+                  <span class="slot-time">13:30</span>
+                  <span class="slot-meta">午間 · 尚餘 7 席</span>
+                </button>
+                <button type="button" class="slot-btn" data-time="17:00">
+                  <span class="slot-time">17:00</span>
+                  <span class="slot-meta">晚間 · 尚餘 6 席</span>
+                </button>
+                <button type="button" class="slot-btn active" data-time="18:00">
+                  <span class="slot-time">18:00</span>
+                  <span class="slot-meta">晚間 · 尚餘 6 席</span>
+                </button>
+                <button type="button" class="slot-btn" data-time="19:00">
+                  <span class="slot-time">19:00</span>
+                  <span class="slot-meta">晚間 · 尚餘 3 席</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Interactive Seating Switcher -->
+            <div class="step-block">
+              <div class="step-heading step-heading-split">
+                <div class="step-heading-left">
+                  <span class="step-badge">03</span>
+                  <span id="seatingStepTitle">點選八席吧台座席</span>
+                </div>
+                <div class="seating-mode-switch" id="seatingModeSwitch" role="tablist" aria-label="切換座位區域">
+                  <button
+                    type="button"
+                    class="mode-btn active"
+                    role="tab"
+                    aria-selected="true"
+                    data-mode="counter"
+                  >八席吧台座席</button>
+                  <button
+                    type="button"
+                    class="mode-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-mode="table"
+                  >木桌四人位</button>
+                </div>
+              </div>
+
+              <div class="counter-stage" id="seatingStage">
+                <div class="kitchen-bar" id="seatingStageBanner">職人料理吧台 · OPEN KITCHEN</div>
+                <div class="seat-row" id="seatRow"></div>
+                <div class="wood-table-grid" id="woodTableGrid" hidden></div>
+                <div class="seat-legend">
+                  <span id="selectedSeatsLabel">已選座席：吧台 05、06 席</span>
+                  <div class="legend-items">
+                    <span class="legend-dot"><i style="background:#b82025"></i>已選</span>
+                    <span class="legend-dot"><i style="background:#171313;border:1px solid rgba(255,255,255,0.2)"></i>可選</span>
+                    <span class="legend-dot"><i style="background:rgba(255,255,255,0.08)"></i>已滿</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Guest Info -->
+            <div class="step-block">
+              <div class="step-heading">
+                <span class="step-badge">04</span>
+                <span>訂位聯絡資訊</span>
+              </div>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="resName">聯絡人姓名</label>
+                  <input class="field-input" id="resName" type="text" placeholder="請輸入您的姓名" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="resPhone">手機號碼</label>
+                  <input class="field-input" id="resPhone" type="tel" placeholder="09xx-xxx-xxx" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-booking" data-magnetic="0.12">
+              <span>確認預約席次</span>
+              <span>→</span>
+            </button>
+          </form>
+
+          <!-- Right Sidebar: Store Food Photo, Dining Rules & Live Ticket -->
+          <aside class="reserve-sidebar reveal reveal-delay-1">
+            <div class="booking-ticket" id="bookingTicket" aria-live="polite">
+              <div class="ticket-header">
+                <span style="font-size:13px;letter-spacing:0.16em;">預約憑證已成立</span>
+                <span class="ticket-code" id="ticketCode">TA-000000</span>
+              </div>
+              <div class="ticket-rows">
+                <div class="ticket-row"><span>門市</span><strong id="ticketBranch"></strong></div>
+                <div class="ticket-row"><span>日期時段</span><strong id="ticketDateTime"></strong></div>
+                <div class="ticket-row"><span>人數席次</span><strong id="ticketGuests"></strong></div>
+                <div class="ticket-row"><span>優先餐點</span><strong id="ticketDish"></strong></div>
+                <div class="ticket-row"><span>預約貴賓</span><strong id="ticketGuestName"></strong></div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-photo">
+                <img id="sidebarFoodImg" src="PNG/螢幕擷取畫面 2026-12-03 234507.png" alt="招牌料理照片" />
+              </div>
+              <div class="sidebar-body">
+                <h3 id="sidebarNoticeTitle">用餐須知</h3>
+                <ul class="notice-list" id="sidebarNoticeList"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared Store Footer -->
+  <div id="siteFooterMount"></div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>

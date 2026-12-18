@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Cross-Page Loading Transition: 「暖簾斜幕・品牌印記」
+   ========================================================================== */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+  --loader-accent: var(--accent-orange);
+}
+
+.page-loader.is-entering,
+.page-loader.is-active,
+.page-loader.is-leaving,
+html.is-transition-entering .page-loader {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Main Diagonal Curtain Sheet */
+.loader-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14vw;
+  width: 128vw;
+  background: var(--bg-black);
+  transform: translateX(110vw) skewX(-8deg);
+  transition: transform 0.42s var(--ease-in-out-quart);
+  will-change: transform;
+  box-shadow: -4px 0 0 0 var(--loader-accent), -16px 0 50px rgba(220, 63, 47, 0.25);
+}
+
+/* Accent Secondary Slash Ribbon */
+.loader-slash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14vw;
+  width: 128vw;
+  background: linear-gradient(90deg, var(--loader-accent) 0%, var(--accent-orange) 100%);
+  transform: translateX(114vw) skewX(-8deg);
+  transition: transform 0.38s var(--ease-in-out-quart);
+  will-change: transform;
+}
+
+/* Instant covered state on new page arrival (zero FOUC) */
+html.is-transition-entering .loader-curtain,
+.page-loader.is-active .loader-curtain {
+  transform: translateX(0) skewX(-8deg);
+}
+
+html.is-transition-entering .loader-slash,
+.page-loader.is-active .loader-slash {
+  transform: translateX(0) skewX(-8deg);
+}
+
+html.is-transition-entering .loader-curtain,
+html.is-transition-entering .loader-slash {
+  transition: none !important;
+}
+
+/* Leave reveal sweeping smoothly to the left */
+.page-loader.is-leaving .loader-curtain {
+  transform: translateX(-114vw) skewX(-8deg);
+  transition: transform 0.52s var(--ease-in-out-quart);
+}
+
+.page-loader.is-leaving .loader-slash {
+  transform: translateX(-118vw) skewX(-8deg);
+  transition: transform 0.46s var(--ease-in-out-quart);
+}
+
+/* Center Brand Seal & Animated SVG Ring */
+.loader-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.26s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+}
+
+html.is-transition-entering .loader-center {
+  opacity: 1;
+  transform: scale(1);
+  transition: none !important;
+}
+
+.page-loader.is-active .loader-center {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.14s;
+}
+
+.page-loader.is-leaving .loader-center {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.22s ease, transform 0.28s ease;
+}
+
+.loader-seal-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.loader-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1.5;
+}
+
+.loader-ring-progress {
+  fill: none;
+  stroke: var(--loader-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+}
+
+.page-loader.is-active .loader-ring-progress {
+  animation: loaderRingFill 0.68s var(--ease-out-expo) forwards;
+}
+
+html.is-transition-entering .loader-ring-progress {
+  stroke-dashoffset: 60;
+}
+
+.page-loader.is-leaving .loader-ring-progress {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.22s ease;
+}
+
+@keyframes loaderRingFill {
+  0% { stroke-dashoffset: 314; }
+  100% { stroke-dashoffset: 18; }
+}
+
+.loader-logo {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(220, 63, 47, 0.45));
+  animation: sealBreathe 1.4s ease-in-out infinite alternate;
+}
+
+.loader-logo.logo-light-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.loader-logo.logo-bw-invert {
+  filter: invert(1) !important;
+  mix-blend-mode: screen;
+}
+
+@keyframes sealBreathe {
+  from { transform: scale(0.97); opacity: 0.92; }
+  to { transform: scale(1.04); opacity: 1; }
+}
+
+.loader-meta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.loader-target-en {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  margin-left: 0.36em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+
+.loader-target-zh {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  margin-left: 0.26em;
+  color: var(--text-muted);
+}
+
+.loader-bar-track {
+  width: 140px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--loader-accent), var(--accent-orange));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.page-loader.is-active .loader-bar-fill {
+  animation: loaderBarSweep 0.65s var(--ease-out-expo) forwards;
+}
+
+html.is-transition-entering .loader-bar-fill {
+  transform: scaleX(0.85);
+}
+
+.page-loader.is-leaving .loader-bar-fill {
+  transform: scaleX(1);
+  transition: transform 0.2s ease;
+}
+
+@keyframes loaderBarSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Prevent page content jump during arrival */
+.page-content-shell {
+  transition: opacity 0.45s var(--ease-out-expo);
+}

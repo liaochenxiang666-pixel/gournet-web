@@ -1,0 +1,516 @@
+/* ==========================================================================
+   Menu & Store Page (menu.html) — Faithful to Figma 「munu 頁」 10:25
+   ========================================================================== */
+
+/* ================= Hero Carousel (Matching Figma 10:25 Top Banner) ================= */
+.menu-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 68vh, 660px);
+  margin-top: var(--nav-height);
+  overflow: hidden;
+  background: var(--bg-pure);
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease-out-expo), visibility 0.9s;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 6.5s linear;
+}
+
+.hero-slide.active img {
+  transform: scale(1);
+}
+
+.hero-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(4, 0, 0, 0.88) 0%, rgba(4, 0, 0, 0.25) 42%, rgba(4, 0, 0, 0.32) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-caption-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 72px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-slide-tag {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: var(--accent-orange);
+  margin-bottom: 10px;
+}
+
+.hero-slide-title {
+  font-size: clamp(28px, 4.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-bright);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  margin-bottom: 10px;
+}
+
+.hero-slide-sub {
+  max-width: 520px;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(253, 254, 255, 0.84);
+}
+
+/* Carousel Prev / Next Controls */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(4, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-bright);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.hero-arrow:hover {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+.hero-arrow.prev { left: clamp(14px, 3vw, 32px); }
+.hero-arrow.next { right: clamp(14px, 3vw, 32px); }
+
+/* Figma-Faithful 4 Centered Indicator Dots */
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s var(--ease-out-expo), background-color 0.3s ease;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.hero-dot.active {
+  background: var(--text-bright);
+  transform: scale(1.24);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+/* ================= Editorial Alternating Sections (Figma Exact Layout) ================= */
+.editorial-section {
+  padding: clamp(68px, 8.5vw, 118px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.editorial-grid.is-reversed .editorial-media {
+  order: 2;
+}
+
+.editorial-grid.is-reversed .editorial-copy {
+  order: 1;
+}
+
+.editorial-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #0d0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.editorial-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-out-expo), filter 0.5s ease;
+}
+
+.editorial-media:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.05);
+}
+
+.media-price-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(4, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 63, 47, 0.55);
+  color: var(--text-bright);
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 6px 14px;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.editorial-title {
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-heading);
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+
+.editorial-copy p {
+  font-size: clamp(14px, 1.15vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  color: rgba(253, 254, 255, 0.84);
+  margin-bottom: 18px;
+}
+
+.editorial-copy p:last-of-type {
+  margin-bottom: 0;
+}
+
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.dish-tag {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.btn-outline-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: var(--text-bright);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out-expo),
+              border-color 0.3s var(--ease-out-expo),
+              transform 0.25s var(--ease-out-expo);
+}
+
+.btn-outline-red:hover {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-link {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.25s ease;
+}
+
+.btn-ghost-link:hover {
+  color: var(--accent-orange);
+}
+
+/* ================= Interactive Menu Filter Bar ================= */
+.menu-filter-bar {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 40;
+  background: rgba(4, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 0;
+}
+
+.filter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-family: var(--font-nav);
+  font-weight: 700;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 7px 16px;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.28s var(--ease-out-expo);
+}
+
+.filter-tab:hover {
+  border-color: var(--border-medium);
+  color: var(--text-bright);
+}
+
+.filter-tab.active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: var(--text-bright);
+}
+
+.dish-section.is-hidden {
+  display: none;
+}
+
+/* ================= Tasting Notes Modal ================= */
+.tasting-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease-out-expo);
+}
+
+.tasting-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tasting-modal {
+  width: min(680px, 100%);
+  background: #0c0909;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+.tasting-modal-backdrop.open .tasting-modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-photo {
+  min-height: 280px;
+  background: #050505;
+}
+
+.modal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: 28px 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.25s ease;
+}
+
+.modal-close:hover {
+  border-color: var(--accent-orange);
+  color: var(--text-bright);
+  transform: rotate(90deg);
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.modal-price {
+  font-family: var(--font-nav);
+  font-size: 14px;
+  color: var(--accent-orange);
+  letter-spacing: 0.14em;
+  margin-top: 4px;
+}
+
+.flavor-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.meter-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.meter-dot {
+  width: 16px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.meter-dot.filled {
+  background: var(--accent-orange);
+}
+
+.modal-note {
+  font-size: 13px;
+  line-height: 1.85;
+  color: rgba(253, 254, 255, 0.8);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 860px) {
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .editorial-grid.is-reversed .editorial-media,
+  .editorial-grid.is-reversed .editorial-copy {
+    order: unset;
+  }
+
+  .editorial-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tasting-modal {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-photo {
+    max-height: 220px;
+  }
+}

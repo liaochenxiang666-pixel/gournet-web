@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精選菜單與門市資訊｜職人餐飲精選</title>
+  <script>
+    (function () {
+      try {
+        if (window.location.search.indexOf("tr=1") !== -1 || sessionStorage.getItem("tongan_page_transition")) {
+          document.documentElement.classList.add("is-transition-entering");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/transitions.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+  <!-- Shared Top Navbar -->
+  <div id="siteHeaderMount" data-active="menu"></div>
+
+  <!-- Hero Food Carousel -->
+  <section class="menu-hero" aria-label="主視覺美食輪播">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-slide-scrim"></div>
+
+    <div class="hero-caption-overlay">
+      <div class="container">
+        <div class="hero-slide-tag" id="heroSlideTag"></div>
+        <h1 class="hero-slide-title" id="heroSlideTitle"></h1>
+        <p class="hero-slide-sub" id="heroSlideSub"></p>
+      </div>
+    </div>
+
+    <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="上一張照片">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="hero-arrow next" id="heroNext" aria-label="下一張照片">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="輪播指示點"></div>
+  </section>
+
+  <!-- Section 1: Brand Editorial Intro (Dynamically populated) -->
+  <section class="editorial-section" aria-label="品牌職人介紹">
+    <div class="container">
+      <div class="editorial-grid">
+        <div class="editorial-media reveal reveal-left">
+          <img id="menuEditorialImg" src="PNG/storefront.jpg" alt="門市外觀" />
+        </div>
+        <div class="editorial-copy reveal reveal-right reveal-delay-1">
+          <div class="editorial-eyebrow" id="menuEditorialEyebrow"></div>
+          <h2 class="editorial-title" id="menuEditorialTitle"></h2>
+          <div id="menuEditorialParagraphs"></div>
+          <div class="editorial-actions">
+            <a
+              href="story.html"
+              id="menuStoryLink"
+              class="btn-outline-red"
+              data-loader-en="STORY"
+              data-loader-zh="閱讀完整品牌故事"
+            >
+              <span>閱讀完整品牌故事</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Menu Filter Bar -->
+  <div class="menu-filter-bar" aria-label="餐點篩選">
+    <div class="container filter-inner">
+      <span class="filter-label" id="menuFilterLabel">SIGNATURE MENU</span>
+      <div class="filter-tabs" id="menuFilterTabs"></div>
+    </div>
+  </div>
+
+  <!-- Signature Dishes Rendered from js/data.js -->
+  <main id="curryListMount"></main>
+
+  <!-- Tasting Notes Modal -->
+  <div class="tasting-modal-backdrop" id="tastingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
+    <div class="tasting-modal">
+      <div class="modal-photo">
+        <img id="modalDishImg" src="PNG/螢幕擷取畫面 2026-12-03 234507.png" alt="菜色照片" />
+      </div>
+      <div class="modal-body">
+        <button type="button" class="modal-close" id="closeTastingModal" aria-label="關閉品嚐筆記">&times;</button>
+        <div>
+          <h3 class="modal-title" id="modalDishTitle"></h3>
+          <div class="modal-price" id="modalDishPrice"></div>
+        </div>
+        <div class="flavor-meters">
+          <div class="meter-row">
+            <span>風味辛香度</span>
+            <div class="meter-dots" id="modalSpiceMeter"></div>
+          </div>
+          <div class="meter-row">
+            <span>湯底／醬汁濃郁度</span>
+            <div class="meter-dots" id="modalRichMeter"></div>
+          </div>
+        </div>
+        <p class="modal-note" id="modalDishNote"></p>
+        <a
+          href="reservation.html"
+          id="modalReserveLink"
+          class="btn-outline-red"
+          data-loader-en="RESERVATION"
+          data-loader-zh="線上座席預約"
+        >
+          <span>立即預約品嚐</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Store Footer w/ Map & Live Business Calendar -->
+  <div id="siteFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

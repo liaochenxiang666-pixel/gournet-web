@@ -1,0 +1,795 @@
+/* ==========================================================================
+   Base Reset, Shared Navbar, Drawer, Footer, Scroll Reveal & Toast
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--brand-red);
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060303;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2424;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-red);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* ================= Top Navigation Bar (Figma Exact Structure) ================= */
+.site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: rgba(4, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 clamp(18px, 3vw, 36px);
+  z-index: 1000;
+  transition: background var(--dur-med) var(--ease-out-expo),
+              border-color var(--dur-med) var(--ease-out-expo),
+              height var(--dur-med) var(--ease-out-expo);
+}
+
+.site-navbar.scrolled {
+  background: rgba(4, 0, 0, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.site-navbar.navbar-transparent,
+.site-navbar.navbar-transparent.scrolled,
+body.page-home .site-navbar {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* 3-Line Hamburger Icon from Figma */
+.hamburger-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 2px;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background-color: var(--text-bright);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-out-expo),
+              width 0.32s var(--ease-out-expo),
+              background-color 0.25s ease;
+}
+
+.hamburger-btn:hover span:nth-child(2) {
+  width: 20px;
+  background-color: var(--accent-orange);
+}
+
+.nav-brand-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+  opacity: 0.92;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.nav-brand-mini:hover {
+  opacity: 1;
+}
+
+.nav-brand-mini img {
+  width: 24px;
+  height: auto;
+}
+
+.nav-brand-mini--icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-brand-mini--icon img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.6vw, 52px);
+}
+
+.nav-link {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: rgba(253, 254, 255, 0.72);
+  position: relative;
+  padding: 6px 2px;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-orange);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-bright);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ================= Slide-Out Drawer Menu ================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out-expo);
+  z-index: 1900;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.site-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(350px, 88vw);
+  background: #0a0707;
+  border-right: 1px solid var(--border-subtle);
+  padding: 26px 26px;
+  transform: translateX(-100%);
+  transition: transform 0.45s var(--ease-out-expo);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.site-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-close {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all var(--dur-fast) var(--ease-out-expo);
+}
+
+.drawer-close:hover {
+  border-color: var(--accent-orange);
+  color: var(--text-bright);
+  transform: rotate(90deg);
+}
+
+/* Store & Branch Switcher Inside Drawer */
+.drawer-switcher-block {
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-section-title {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.drawer-store-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.drawer-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.drawer-store-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--text-bright);
+}
+
+.drawer-store-btn.is-active {
+  background: rgba(184, 32, 37, 0.16);
+  border-color: var(--accent-orange);
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.drawer-store-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.drawer-store-btn.is-active .drawer-store-dot {
+  background: var(--accent-orange);
+  box-shadow: 0 0 8px var(--accent-orange);
+}
+
+.drawer-branch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-branch-btn {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.drawer-branch-btn:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--text-bright);
+}
+
+.drawer-branch-btn.is-active {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.drawer-nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 11px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) ease, padding-left 0.3s var(--ease-out-expo);
+}
+
+.drawer-nav a .zh {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.drawer-nav a:hover,
+.drawer-nav a.active {
+  color: var(--text-bright);
+  padding-left: 10px;
+}
+
+.drawer-nav a.active .zh {
+  color: var(--accent-orange);
+}
+
+.drawer-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.drawer-footer strong {
+  display: block;
+  color: var(--text-primary);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+/* ================= Shared Figma Store Footer (Info + Map + Calendar) ================= */
+.site-footer {
+  background-color: var(--bg-black);
+  border-top: 1px solid var(--border-subtle);
+  padding: clamp(56px, 7vw, 88px) 0 36px;
+  position: relative;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr 1.15fr;
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.footer-block-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-bright);
+  margin-bottom: 14px;
+}
+
+.footer-info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  margin-bottom: 30px;
+}
+
+.footer-info-list a:hover {
+  color: var(--accent-orange);
+}
+
+.footer-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+/* Map Card */
+.footer-map-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  max-width: 280px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  background: #141212;
+  group: map;
+}
+
+.footer-map-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 0.65s var(--ease-out-expo), filter 0.4s ease;
+}
+
+.footer-map-card:hover img {
+  transform: scale(1.07);
+  filter: contrast(1.08) saturate(1.05);
+}
+
+.map-pin-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(220, 63, 47, 0.7);
+  animation: mapPulse 2.2s infinite;
+}
+
+@keyframes mapPulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 63, 47, 0.72); }
+  70% { box-shadow: 0 0 0 18px rgba(220, 63, 47, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 63, 47, 0); }
+}
+
+.map-hover-pill {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(4, 0, 0, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-bright);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 8px 12px;
+  text-align: center;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.footer-map-card:hover .map-hover-pill {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+/* Figma-Faithful Minimalist Calendar Grid */
+.footer-calendar {
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-family: var(--font-nav);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-day {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 9px 2px;
+  font-family: var(--font-nav);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.cal-day:hover:not(.empty) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-bright);
+}
+
+.cal-day.empty {
+  cursor: default;
+}
+
+.cal-day.closed {
+  color: var(--accent-closed);
+}
+
+.cal-day.selected {
+  background: rgba(184, 32, 37, 0.28);
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.cal-day .cal-sub {
+  font-size: 8px;
+  opacity: 0.6;
+  font-family: var(--font-sans);
+}
+
+.cal-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 6px;
+}
+
+.cal-month-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cal-month-num {
+  font-family: var(--font-nav);
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--text-bright);
+  line-height: 1;
+}
+
+.cal-month-name {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.cal-status-badge {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: color var(--dur-fast) ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.cal-status-badge.is-open {
+  color: var(--text-bright);
+}
+
+.cal-status-badge.is-closed {
+  color: var(--accent-closed);
+}
+
+.cal-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  letter-spacing: 0.06em;
+}
+
+.footer-bottom {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ================= Scroll Reveal Animations ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-38px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(38px);
+}
+
+.reveal.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.18s; }
+.reveal-delay-3 { transition-delay: 0.28s; }
+
+/* ================= Global Toast Notification ================= */
+.site-toast {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  background: #120e0e;
+  border: 1px solid var(--border-red);
+  color: var(--text-primary);
+  padding: 14px 20px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+  z-index: 3500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.site-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+  flex-shrink: 0;
+}
+
+/* ================= Responsive Breakpoints ================= */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-calendar {
+    grid-column: 1 / -1;
+    margin: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-navbar {
+    grid-template-columns: 1fr auto;
+  }
+  .nav-center {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-map-card {
+    margin: 0;
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
